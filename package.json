@@ -1,26 +1,43 @@
 {
   "name": "backendwithgraphql",
   "version": "1.0.0",
-  "description": "",
+  "description": "Authenticated user API built with GraphQL, Prisma, and PostgreSQL",
   "license": "ISC",
   "author": "",
   "type": "module",
-  "main": "index.js",
+  "main": "dist/app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "prisma generate && tsc",
+    "test": "npm run build && node --test",
     "start": "node dist/app.js",
-    "dev": "tsc-watch --onSuccess \"npm start\""
+    "dev": "tsc-watch --onSuccess \"npm start\"",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:status": "prisma migrate status",
+    "db:studio": "prisma studio"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "prisma": "^7.10.1",
+    "ts-node": "^10.9.2",
     "tsc-watch": "^7.2.1",
     "typescript": "^7.0.2"
   },
   "dependencies": {
     "@apollo/server": "^5.5.4",
     "@as-integrations/express5": "^1.1.2",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "axios": "^1.22.0",
+    "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "graphql": "^16.15.0"
+    "graphql": "^16.15.0",
+    "jose": "^6.3.0",
+    "pg": "^8.23.1"
   }
 }
